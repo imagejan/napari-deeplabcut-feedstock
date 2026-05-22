@@ -1,0 +1,63 @@
+schema_version: 1
+
+context:
+  python_min: "3.10"
+  version: "0.4.0"
+
+package:
+  name: napari-deeplabcut
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/n/napari-deeplabcut/napari_deeplabcut-${{ version }}.tar.gz
+  sha256: bbd25b756660504ae3500c296c155627c9e5cc584cb4bd3fcc7c885066501b76
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - setuptools >=77
+    - setuptools-scm >=7
+    - wheel
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - dask-image
+    - matplotlib-base >=3.3
+    - napari >=0.6.6
+    - natsort
+    - numpy >=1.18.5
+    - opencv
+    - pandas
+    - pyside6 >=6.4.2
+    - pyyaml
+    - qtpy >=2.4
+    - scikit-image
+    - scipy
+    - pytables
+
+tests:
+  - python:
+      imports:
+        - napari_deeplabcut
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  summary: napari + DeepLabCut annotation tool
+  license: LGPL-3.0-only
+  license_file: LICENSE
+  homepage: https://pypi.org/project/napari-deeplabcut/
+  documentation: https://github.com/DeepLabCut/napari-deeplabcut
+
+extra:
+  recipe-maintainers:
+    - jaimergp
+    - jeylau
+    - imagejan
